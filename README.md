@@ -1,0 +1,1 @@
+# mado-resistance-calculator
