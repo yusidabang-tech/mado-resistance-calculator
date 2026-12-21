@@ -13,7 +13,7 @@ button,input,select{font:inherit}button{border:1px solid var(--line);background:
 input,select{background:#101823;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:7px 8px;min-width:0}input:focus,select:focus{outline:1px solid var(--accent);border-color:var(--accent)}
 .tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.tab.active{background:#2b4565;border-color:#6597d5}
 .statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{background:#111a25;border:1px solid var(--line);border-radius:10px;padding:12px}.stat .k{font-size:12px;color:var(--muted)}.stat .v{font-size:23px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
-.pagehead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:5px}.pagehead h1{margin:0}.creator-credit{font-size:14px;font-weight:650;letter-spacing:.01em;color:#ffd27d;background:rgba(255,210,125,.09);border:1px solid rgba(255,210,125,.34);border-radius:999px;padding:5px 11px}.namebox{width:210px}.targetbox{width:130px}.equipgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pagehead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:5px}.help-panel{border-color:#526b89}.help-panel h3{margin-top:14px;color:var(--accent)}.help-panel ul{margin:6px 0 0;padding-left:20px}.help-panel li{margin:4px 0}.pagehead h1{margin:0}.creator-credit{font-size:14px;font-weight:650;letter-spacing:.01em;color:#ffd27d;background:rgba(255,210,125,.09);border:1px solid rgba(255,210,125,.34);border-radius:999px;padding:5px 11px}.namebox{width:210px}.targetbox{width:130px}.equipgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .equip{border:1px solid var(--line);background:#141d28;border-radius:10px;padding:12px}.equiphead{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.field input,.field select{width:100%}.sumline{color:var(--good);font-size:12px;margin-top:8px}
 .pricegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.pricecard{background:#141d28;border:1px solid var(--line);border-radius:9px;padding:10px}.pricecard strong{display:block;margin-bottom:7px}.priceinputs{display:grid;grid-template-columns:1fr 1fr;gap:6px}.priceinputs label{font-size:11px;color:var(--muted)}.priceinputs input{width:100%;margin-top:3px}
 .tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{border-bottom:1px solid var(--line);padding:7px;text-align:center}th{color:var(--muted);font-size:12px;font-weight:600}
@@ -23,11 +23,78 @@ input,select{background:#101823;color:var(--text);border:1px solid var(--line);b
 @media(max-width:420px){.statgrid{grid-template-columns:1fr 1fr}.pricegrid{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}.pill{white-space:normal}}
 @media(max-width:760px){main{padding:16px 10px 40px}.statgrid{grid-template-columns:1fr}.equipgrid{grid-template-columns:1fr}.pricegrid{grid-template-columns:1fr 1fr}.namebox{width:160px}}
 @media(max-width:440px){.pricegrid{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}}
+
+/* Fresh white / navy / mint visual refresh — layout and component order stay unchanged. */
+:root{
+ --bg:#f2f6f8;--panel:#ffffff;--panel2:#edf3f6;--line:#dce6eb;
+ --text:#1c3047;--muted:#718397;--accent:#32bfa0;--good:#168b72;--warn:#398b79;
+ color-scheme:light;
+}
+body{background:linear-gradient(180deg,#f7fafb 0%,#eef4f6 100%);color:var(--text)}
+main{padding-top:28px}
+h1,h2,h3,strong{color:#1b3048}
+h1{letter-spacing:-.045em;font-weight:800}
+h2{letter-spacing:-.025em}
+.sub{color:#718397}
+.panel{background:rgba(255,255,255,.96);border:1px solid #dce6eb;border-radius:16px;padding:17px;box-shadow:0 5px 18px rgba(28,54,76,.055)}
+button{background:#f2f6f8;color:#29415a;border:1px solid #d7e2e8;border-radius:10px;font-weight:650;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+button:hover{background:#e8f8f3;border-color:#7bd7c1;color:#176b59;box-shadow:0 3px 10px rgba(37,174,143,.10)}
+button:active{transform:translateY(1px)}
+button.primary{background:#1d3552;border-color:#1d3552;color:#fff;box-shadow:0 4px 10px rgba(29,53,82,.13)}
+button.primary:hover{background:#294968;border-color:#294968;color:#fff}
+button.danger{color:#b34c58;background:#fff7f7;border-color:#f0d9dc}
+input,select{background:#f7fafb;color:#20364d;border:1px solid #d6e1e7;border-radius:9px;box-shadow:inset 0 1px 2px rgba(26,49,70,.025)}
+input::placeholder{color:#a0adba}
+input:focus,select:focus{outline:3px solid rgba(50,191,160,.16);border-color:#32bfa0}
+.tabs{gap:8px}
+.tab{background:#f1f5f7}
+.tab.active{background:#1d3552;border-color:#1d3552;color:#fff;box-shadow:0 3px 9px rgba(29,53,82,.14)}
+.stat{background:linear-gradient(145deg,#f8fbfc,#eef5f6);border:1px solid #dce7eb;border-radius:13px;padding:14px}
+.stat .k{color:#718397;font-weight:600}
+.stat .v{color:#1d3552;font-weight:800;letter-spacing:-.035em}
+.stat:nth-child(2) .v{color:#168b72}
+.stat:nth-child(3) .v{color:#247f83}
+.creator-credit{color:#167b68;background:#e8f8f3;border:1px solid #c6eee3;border-radius:11px;font-weight:700}
+.equip,.pricecard{background:#fbfdfe;border:1px solid #dce6eb;border-radius:13px;box-shadow:0 2px 8px rgba(28,54,76,.035)}
+.equip{padding:13px}
+.equiphead strong{font-size:14px;color:#1d3552}
+.field label,.priceinputs label{color:#718397;font-weight:650}
+.sumline{color:#168b72;font-weight:700}
+.pill{background:#edf8f5;border-color:#c9ebe2;color:#277d6b;font-weight:650}
+.muted{color:#718397}
+.notice{color:#397c70;background:#eff9f6;border:1px solid #d7eee7;border-radius:9px;padding:8px 10px}
+.resultdetails{background:#f8fbfc;border:1px solid #cfe3e4;border-radius:12px}
+.resultdetails summary{color:#1d3552}
+.resultdetails summary:after{color:#20a88b}
+.resultdetails .slotresult{border-top:1px solid #dce8e9}
+.slotresult{background:#f7fbfa;border:1px solid #d5e9e3;border-radius:11px}
+.slotresult h3{color:#168b72}
+th,td{border-bottom:1px solid #e3ebef}
+th{color:#6f8294;background:#f3f7f8}
+td{color:#30465b}
+#helpArea{background:#fbfefd;border-color:#cdebe2}
+#helpArea h3{color:#168b72}
+#toggleHelp{background:#e9f8f3;color:#187b67;border-color:#c7eee2}
+#toggleHelp:hover{background:#dff5ed}
+#closeHelp{background:#f2f6f8}
+#togglePrices{background:#eaf7f3;color:#187b67;border-color:#cdebe2}
+@media(max-width:760px){
+ .panel{box-shadow:0 3px 12px rgba(28,54,76,.045)}
+ .creator-credit{border-radius:9px}
+}
 </style>
 </head>
 <body>
 <main>
-  <div class="pagehead"><h1>마도저항 관리</h1><span class="creator-credit">made by 금나비 · [아이라] 서버 · 더끌림 길드원들이 당신을 기다립니다.</span></div>
+  <div class="pagehead"><h1>마도저항 관리</h1><button id="toggleHelp" type="button">사용 방법</button><span class="creator-credit">made by 금나비 · [아이라] 서버 · 더끌림 길드원들이 당신을 기다립니다.</span></div>
+  <section class="panel help-panel" id="helpArea" hidden>
+    <div class="row"><h2 style="margin:0">사용 방법</h2><span class="spacer"></span><button id="closeHelp" type="button">닫기</button></div>
+    <h3>1. 캐릭터와 목표 설정</h3><ul><li>캐릭터 추가 버튼으로 여러 캐릭터를 각각 관리할 수 있습니다.</li><li>캐릭터 이름과 목표 총 마도저항을 입력하세요.</li></ul>
+    <h3>2. 장비 저항 입력</h3><ul><li>각 장비의 기본 저항은 300 또는 390 중 선택합니다. 새 캐릭터와 기존에 저장된 장비는 기본 300으로 시작합니다.</li><li>추가 저항에는 현재 장비에 적용된 추가 저항을 입력하세요. 총 마도저항은 기본 저항과 추가 저항을 합산합니다.</li><li>재료 추천은 기본 저항을 제외하고 추가 저항만을 기준으로 계산합니다. 추가 저항이 0인 장비도 추천 대상입니다.</li><li>엠블럼은 총 마도저항에는 포함되지만 재료 추천 대상에서는 제외됩니다.</li></ul>
+    <h3>3. 재료 추천과 가격</h3><ul><li>추천 계산을 누르면 목표까지 필요한 재료 개수와 장비별 추천 결과가 표시됩니다.</li><li>부위별 재료 가격을 입력하면 예상 비용도 계산됩니다. 가격을 비워 두어도 재료 개수는 계산할 수 있습니다.</li><li>재료 단계는 서리 → 잔영 → 서리 → 해연 → 혹한 순서로 적용하며, 각 단계의 최대 저항을 넘지 않습니다.</li></ul>
+    <h3>4. 반지 감정</h3><ul><li>반지 두 개는 감정 진행도를 공유하며, 반지별 기본 저항과 추가 저항은 각각 입력합니다.</li><li>한 번에 여러 개를 감정한 경우 가장 높은 결과 2개만 반지에 적용하는 기준으로 계산합니다. 중간 주입 순서는 표시하지 않습니다.</li></ul>
+    <p class="notice">입력 내용은 현재 사용 중인 브라우저에 자동 저장됩니다. 다른 기기나 브라우저와 데이터가 자동으로 동기화되지는 않습니다.</p>
+  </section>
   <p class="sub">캐릭터별 장비 저항을 관리하고, 반지 두 개의 감정 진행도를 공유해 필요한 재료 개수와 최종 적용 수치를 계산합니다.</p>
 
   <section class="panel">
@@ -109,21 +176,22 @@ function renderEquipment(){
  slots.forEach((s,i)=>{
   if(s[0]==='반지2')return;
   const item=c.equipment[i]||(c.equipment[i]={base:300,extra:0});
-  const fixed=s[1]==='accessory'||s[1]==='emblem';
+  const fixed=false;
   const card=document.createElement('div');card.className='equip';
   const isWeapon=s[1]==='weapon',isEmblem=s[1]==='emblem',isRing=s[0]==='반지1';
   if(isRing){
    const ring2=c.equipment[3]||(c.equipment[3]={base:300,extra:0});
    card.innerHTML=`<div class="equiphead"><strong>반지 (2개 통합)</strong><span class="pill">감정 진행도 공유</span></div>
     <div class="fields">
-     <div class="field"><label>반지1 기본 저항</label><input value="300 (고정)" disabled></div>
+     <div class="field"><label>반지1 기본 저항</label><select data-i="2" data-k="base"><option value="300">300</option><option value="390">390</option></select></div>
      <div class="field"><label>반지1 추가 저항</label><input type="number" min="0" step="1" data-i="2" data-k="extra" value="${item.extra||0}"></div>
-     <div class="field"><label>반지2 기본 저항</label><input value="300 (고정)" disabled></div>
+     <div class="field"><label>반지2 기본 저항</label><select data-i="3" data-k="base"><option value="300">300</option><option value="390">390</option></select></div>
      <div class="field"><label>반지2 추가 저항</label><input type="number" min="0" step="1" data-i="3" data-k="extra" value="${ring2.extra||0}"></div>
-    </div><div class="sumline">반지 총 마도저항 반영값: <b>${fmt(600+(Number(item.extra)||0)+(Number(ring2.extra)||0))}</b></div>`;
+    </div><div class="sumline">반지 총 마도저항 반영값: <b>${fmt((Number(item.base??300)||0)+(Number(ring2.base??300)||0)+(Number(item.extra)||0)+(Number(ring2.extra)||0))}</b></div>`;
    if(hasCalculated)card.insertAdjacentHTML('beforeend',renderRingRecommendation(item.extra||0,ring2.extra||0));
    el.appendChild(card);
-   card.querySelectorAll('input[data-i]').forEach(inp=>inp.addEventListener('change',e=>{const idx=+e.target.dataset.i;current().equipment[idx].extra=Number(e.target.value)||0;renderEquipment();updateStats();save();}));
+   card.querySelectorAll('input[data-i],select[data-i]').forEach(inp=>inp.addEventListener('change',e=>{const idx=+e.target.dataset.i,k=e.target.dataset.k;current().equipment[idx][k]=k==='base'?Number(e.target.value):Math.max(0,Number(e.target.value)||0);renderEquipment();updateStats();save();}));
+   card.querySelectorAll('select[data-k="base"]').forEach(sel=>{const idx=+sel.dataset.i;sel.value=c.equipment[idx].base??300;});
    return;
   }
   card.innerHTML=`<div class="equiphead"><strong>${s[0]}</strong>${isWeapon?'<span class="pill">무기 전용 수치 적용</span>':isEmblem?'<span class="pill">추천 제외</span>':''}</div>
@@ -231,6 +299,8 @@ document.getElementById('target').addEventListener('change',e=>{current().target
 document.getElementById('addChar').onclick=()=>{state.characters.push(newChar(`캐릭터 ${state.characters.length+1}`));state.active=state.characters.length-1;render();};
 document.getElementById('delChar').onclick=()=>{if(state.characters.length===1){alert('캐릭터는 최소 1개가 필요합니다.');return;}if(confirm('현재 캐릭터를 삭제할까요?')){state.characters.splice(state.active,1);state.active=Math.max(0,state.active-1);render();}};
 document.getElementById('calculate').onclick=optimize;
+document.getElementById('toggleHelp').onclick=()=>{const area=document.getElementById('helpArea');area.hidden=!area.hidden;document.getElementById('toggleHelp').textContent=area.hidden?'사용 방법':'도움말 닫기';if(!area.hidden)area.scrollIntoView({behavior:'smooth',block:'start'});};
+document.getElementById('closeHelp').onclick=()=>{document.getElementById('helpArea').hidden=true;document.getElementById('toggleHelp').textContent='사용 방법';};
 document.getElementById('togglePrices').onclick=()=>{const area=document.getElementById('priceArea'),btn=document.getElementById('togglePrices');area.hidden=!area.hidden;btn.textContent=area.hidden?'가격 입력 펼치기 ▾':'가격 입력 접기 ▴';btn.setAttribute('aria-expanded',String(!area.hidden));};
 render();
 </script>
